@@ -1,0 +1,876 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="HengJiuGameModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Game">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GameName" Type="varchar" MaxLength="20" />
+          <Property Name="GameArea" Type="varchar" MaxLength="50" />
+          <Property Name="ShelfTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="GameRole">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GameID" Type="int" Nullable="false" />
+          <Property Name="RoleName" Type="varchar" MaxLength="50" />
+          <Property Name="Lines" Type="varchar" MaxLength="2000" />
+          <Property Name="RoleType" Type="nvarchar" MaxLength="20" />
+          <Property Name="Sex" Type="char" MaxLength="2" />
+          <Property Name="ShelfTime" Type="datetime" />
+          <Property Name="Remark" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="GameSkin">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GameID" Type="int" />
+          <Property Name="RoleID" Type="int" />
+          <Property Name="SkinID" Type="int" />
+          <Property Name="BuyTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="GameSkinInfo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SkinName" Type="varchar" MaxLength="50" />
+          <Property Name="SkinLeve" Type="varchar" MaxLength="50" />
+          <Property Name="SkinType" Type="int" />
+          <Property Name="SkinPrice" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SkinLinePrice" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Remark" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Job">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="JobName" Type="varchar" MaxLength="50" />
+          <Property Name="JobCode" Type="varchar" MaxLength="50" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+          <Property Name="IsDel" Type="bit" />
+        </EntityType>
+        <EntityType Name="OrganizationStructure">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="OrgName" Type="varchar" MaxLength="200" />
+          <Property Name="OrgCode" Type="varchar" MaxLength="200" />
+          <Property Name="Leve" Type="int" />
+          <Property Name="ParentID" Type="uniqueidentifier" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+          <Property Name="IsParent" Type="bit" />
+        </EntityType>
+        <EntityType Name="PlayerGame">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PlayerID" Type="int" />
+          <Property Name="GameID" Type="int" />
+          <Property Name="VIPLeve" Type="varchar" MaxLength="50" />
+          <Property Name="PeakIntegral" Type="int" />
+          <Property Name="CurrentLeve" Type="varchar" MaxLength="50" />
+          <Property Name="HistoryLeve" Type="varchar" MaxLength="50" />
+          <Property Name="RegisterTime" Type="datetime" />
+          <Property Name="LastLoginTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="PlayerInfo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+          <Property Name="NickName" Type="varchar" MaxLength="50" />
+          <Property Name="HeadImage" Type="varchar" MaxLength="200" />
+          <Property Name="Sex" Type="bit" />
+          <Property Name="Age" Type="int" />
+          <Property Name="IDNumber" Type="varchar" MaxLength="50" />
+          <Property Name="Address" Type="varchar" MaxLength="2000" />
+        </EntityType>
+        <EntityType Name="PlayerRoleInfo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PlayerID" Type="int" />
+          <Property Name="GameID" Type="int" />
+          <Property Name="RoleID" Type="int" />
+          <Property Name="KillNumber" Type="int" />
+          <Property Name="RoleCombat" Type="varchar" MaxLength="50" />
+          <Property Name="Appellation" Type="varchar" MaxLength="50" />
+          <Property Name="BuyTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="RoleName" Type="varchar" MaxLength="50" />
+          <Property Name="RoleCode" Type="varchar" MaxLength="50" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="RoleResourceModule">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="RoleID" Type="uniqueidentifier" />
+          <Property Name="ResourceModuleId" Type="uniqueidentifier" />
+        </EntityType>
+        <EntityType Name="RoleSkill">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleID" Type="int" />
+          <Property Name="SkillID" Type="int" />
+        </EntityType>
+        <EntityType Name="Skill">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+          <Property Name="CoolingTime" Type="float" />
+          <Property Name="Type" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="SystemResourceModule">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="ModuleCode" Type="varchar" MaxLength="200" />
+          <Property Name="ModuleName" Type="varchar" MaxLength="200" />
+          <Property Name="Url" Type="varchar" MaxLength="200" />
+          <Property Name="Type" Type="int" />
+          <Property Name="ParentID" Type="uniqueidentifier" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+        </EntityType>
+        <!--生成过程中发现错误:
+警告 6013: 表/视图“HengJiuGame.dbo.Type”未定义主键，并且无法推断有效的主键。已排除了此表/视图。若要使用实体，将需要检查您的架构、添加正确的键并取消对实体的注释。
+        <EntityType Name="Type">
+          <Property Name="id" Type="int" />
+          <Property Name="pid" Type="int" />
+          <Property Name="type_name" Type="varchar" MaxLength="50" />
+        </EntityType>-->
+        <EntityType Name="UserRole">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="RoleID" Type="uniqueidentifier" />
+          <Property Name="UserID" Type="uniqueidentifier" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="UserCode" Type="varchar" MaxLength="50" />
+          <Property Name="UserName" Type="varchar" MaxLength="50" />
+          <Property Name="Sex" Type="bit" />
+          <Property Name="BirthDay" Type="date" />
+          <Property Name="NativePlace" Type="varchar" MaxLength="200" />
+          <Property Name="Address" Type="varchar" MaxLength="2000" />
+          <Property Name="Password" Type="varchar" MaxLength="200" />
+          <Property Name="Email" Type="varchar" MaxLength="50" />
+          <Property Name="Tel" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="bit" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+          <Property Name="JobId" Type="uniqueidentifier" />
+          <Property Name="OrgID" Type="uniqueidentifier" />
+          <Property Name="QQ" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <!--生成过程中发现错误:
+警告 6013: 表/视图“HengJiuGame.dbo.Workflow_Action”未定义主键，并且无法推断有效的主键。已排除了此表/视图。若要使用实体，将需要检查您的架构、添加正确的键并取消对实体的注释。
+        <EntityType Name="Workflow_Action">
+          <Property Name="WorkflowSchema" Type="nvarchar" MaxLength="128" />
+          <Property Name="ActionSchema" Type="nvarchar" MaxLength="128" />
+          <Property Name="ActionName" Type="nvarchar" MaxLength="64" />
+        </EntityType>-->
+        <!--生成过程中发现错误:
+警告 6002: 表/视图“HengJiuGame.dbo.V_Player”未定义主键。已推断出该键，并将定义创建为只读的表/视图。-->
+        <EntityType Name="V_Player">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" />
+          <Property Name="GameName" Type="varchar" MaxLength="20" />
+          <Property Name="GameArea" Type="varchar" MaxLength="50" />
+          <Property Name="VIPLeve" Type="varchar" MaxLength="50" />
+          <Property Name="PeakIntegral" Type="int" />
+          <Property Name="CurrentLeve" Type="varchar" MaxLength="50" />
+          <Property Name="HistoryLeve" Type="varchar" MaxLength="50" />
+          <Property Name="RegisterTime" Type="datetime" />
+          <Property Name="LastLoginTime" Type="datetime" />
+        </EntityType>
+        <!--生成过程中发现错误:
+警告 6002: 表/视图“HengJiuGame.dbo.V_RoleMenus”未定义主键。已推断出该键，并将定义创建为只读的表/视图。-->
+        <EntityType Name="V_RoleMenus">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="RoleName" Type="varchar" MaxLength="50" />
+          <Property Name="RoleCode" Type="varchar" MaxLength="50" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+          <Property Name="ModuleName" Type="nvarchar(max)" />
+        </EntityType>
+        <!--生成过程中发现错误:
+警告 6002: 表/视图“HengJiuGame.dbo.V_UserMenus”未定义主键。已推断出该键，并将定义创建为只读的表/视图。-->
+        <EntityType Name="V_UserMenus">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="UserID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="UserCode" Type="varchar" MaxLength="50" />
+          <Property Name="UserName" Type="varchar" MaxLength="50" />
+          <Property Name="ModuleName" Type="varchar" MaxLength="200" />
+          <Property Name="ModuleCode" Type="varchar" MaxLength="200" />
+          <Property Name="Url" Type="varchar" MaxLength="200" />
+          <Property Name="ParentID" Type="uniqueidentifier" />
+          <Property Name="ModifyDate" Type="datetime" />
+        </EntityType>
+        <!--生成过程中发现错误:
+警告 6002: 表/视图“HengJiuGame.dbo.V_UsersRole”未定义主键。已推断出该键，并将定义创建为只读的表/视图。-->
+        <EntityType Name="V_UsersRole">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="50" />
+          <Property Name="UserCode" Type="varchar" MaxLength="50" />
+          <Property Name="RoleName" Type="varchar" MaxLength="50" />
+          <Property Name="CreateDate" Type="datetime" />
+        </EntityType>
+        <EntityContainer Name="HengJiuGameModelStoreContainer">
+          <EntitySet Name="Game" EntityType="Self.Game" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GameRole" EntityType="Self.GameRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GameSkin" EntityType="Self.GameSkin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GameSkinInfo" EntityType="Self.GameSkinInfo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Job" EntityType="Self.Job" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrganizationStructure" EntityType="Self.OrganizationStructure" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PlayerGame" EntityType="Self.PlayerGame" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PlayerInfo" EntityType="Self.PlayerInfo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PlayerRoleInfo" EntityType="Self.PlayerRoleInfo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoleResourceModule" EntityType="Self.RoleResourceModule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoleSkill" EntityType="Self.RoleSkill" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Skill" EntityType="Self.Skill" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SystemResourceModule" EntityType="Self.SystemResourceModule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserRole" EntityType="Self.UserRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="V_Player" EntityType="Self.V_Player" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [V_Player].[ID] AS [ID], 
+    [V_Player].[Name] AS [Name], 
+    [V_Player].[GameName] AS [GameName], 
+    [V_Player].[GameArea] AS [GameArea], 
+    [V_Player].[VIPLeve] AS [VIPLeve], 
+    [V_Player].[PeakIntegral] AS [PeakIntegral], 
+    [V_Player].[CurrentLeve] AS [CurrentLeve], 
+    [V_Player].[HistoryLeve] AS [HistoryLeve], 
+    [V_Player].[RegisterTime] AS [RegisterTime], 
+    [V_Player].[LastLoginTime] AS [LastLoginTime]
+    FROM [dbo].[V_Player] AS [V_Player]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_RoleMenus" EntityType="Self.V_RoleMenus" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [V_RoleMenus].[ID] AS [ID], 
+    [V_RoleMenus].[RoleName] AS [RoleName], 
+    [V_RoleMenus].[RoleCode] AS [RoleCode], 
+    [V_RoleMenus].[CreateDate] AS [CreateDate], 
+    [V_RoleMenus].[ModifyDate] AS [ModifyDate], 
+    [V_RoleMenus].[ModuleName] AS [ModuleName]
+    FROM [dbo].[V_RoleMenus] AS [V_RoleMenus]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_UserMenus" EntityType="Self.V_UserMenus" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [V_UserMenus].[ID] AS [ID], 
+    [V_UserMenus].[UserID] AS [UserID], 
+    [V_UserMenus].[UserCode] AS [UserCode], 
+    [V_UserMenus].[UserName] AS [UserName], 
+    [V_UserMenus].[ModuleName] AS [ModuleName], 
+    [V_UserMenus].[ModuleCode] AS [ModuleCode], 
+    [V_UserMenus].[Url] AS [Url], 
+    [V_UserMenus].[ParentID] AS [ParentID], 
+    [V_UserMenus].[ModifyDate] AS [ModifyDate]
+    FROM [dbo].[V_UserMenus] AS [V_UserMenus]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="V_UsersRole" EntityType="Self.V_UsersRole" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [V_UsersRole].[ID] AS [ID], 
+    [V_UsersRole].[UserName] AS [UserName], 
+    [V_UsersRole].[UserCode] AS [UserCode], 
+    [V_UsersRole].[RoleName] AS [RoleName], 
+    [V_UsersRole].[CreateDate] AS [CreateDate]
+    FROM [dbo].[V_UsersRole] AS [V_UsersRole]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HengJiuGameModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="GameRole">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GameID" Type="Int32" Nullable="false" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Lines" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="RoleType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Sex" Type="String" MaxLength="2" FixedLength="true" Unicode="false" />
+          <Property Name="ShelfTime" Type="DateTime" Precision="3" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityContainer Name="HengJiuGameEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="GameRole" EntityType="Self.GameRole" />
+          <EntitySet Name="SystemResourceModule" EntityType="HengJiuGameModel.SystemResourceModule" />
+          <EntitySet Name="Role" EntityType="HengJiuGameModel.Role" />
+          <EntitySet Name="RoleResourceModule" EntityType="HengJiuGameModel.RoleResourceModule" />
+          <EntitySet Name="V_RoleMenus" EntityType="HengJiuGameModel.V_RoleMenus" />
+          <EntitySet Name="V_Player" EntityType="HengJiuGameModel.V_Player" />
+          <EntitySet Name="Game" EntityType="HengJiuGameModel.Game" />
+          <EntitySet Name="PlayerGame" EntityType="HengJiuGameModel.PlayerGame" />
+          <EntitySet Name="PlayerInfo" EntityType="HengJiuGameModel.PlayerInfo" />
+          <EntitySet Name="V_UsersRole" EntityType="HengJiuGameModel.V_UsersRole" />
+          <EntitySet Name="UserRole" EntityType="HengJiuGameModel.UserRole" />
+          <EntitySet Name="Users" EntityType="HengJiuGameModel.Users" />
+          <EntitySet Name="V_UserMenus" EntityType="HengJiuGameModel.V_UserMenus" />
+          <EntitySet Name="GameSkin" EntityType="HengJiuGameModel.GameSkin" />
+          <EntitySet Name="GameSkinInfo" EntityType="HengJiuGameModel.GameSkinInfo" />
+          <EntitySet Name="Job" EntityType="HengJiuGameModel.Job" />
+          <EntitySet Name="OrganizationStructure" EntityType="HengJiuGameModel.OrganizationStructure" />
+          <EntitySet Name="PlayerRoleInfo" EntityType="HengJiuGameModel.PlayerRoleInfo" />
+          <EntitySet Name="RoleSkill" EntityType="HengJiuGameModel.RoleSkill" />
+          <EntitySet Name="Skill" EntityType="HengJiuGameModel.Skill" />
+        </EntityContainer>
+        <EntityType Name="SystemResourceModule">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="ModuleCode" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ModuleName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Url" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="Int32" />
+          <Property Name="ParentID" Type="Guid" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RoleCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="RoleResourceModule">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="RoleID" Type="Guid" />
+          <Property Name="ResourceModuleId" Type="Guid" />
+        </EntityType>
+        <EntityType Name="V_RoleMenus">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RoleCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ModuleName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="V_Player">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="GameName" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="GameArea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="VIPLeve" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PeakIntegral" Type="Int32" />
+          <Property Name="CurrentLeve" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HistoryLeve" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RegisterTime" Type="DateTime" Precision="3" />
+          <Property Name="LastLoginTime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Game">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GameName" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="GameArea" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ShelfTime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="PlayerGame">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PlayerID" Type="Int32" />
+          <Property Name="GameID" Type="Int32" />
+          <Property Name="VIPLeve" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PeakIntegral" Type="Int32" />
+          <Property Name="CurrentLeve" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HistoryLeve" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RegisterTime" Type="DateTime" Precision="3" />
+          <Property Name="LastLoginTime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="PlayerInfo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NickName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="HeadImage" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Sex" Type="Boolean" />
+          <Property Name="Age" Type="Int32" />
+          <Property Name="IDNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="V_UsersRole">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="UserRole">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="RoleID" Type="Guid" />
+          <Property Name="UserID" Type="Guid" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="UserCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Sex" Type="Boolean" />
+          <Property Name="BirthDay" Type="DateTime" Precision="0" />
+          <Property Name="NativePlace" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="2000" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Tel" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Boolean" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+          <Property Name="JobId" Type="Guid" />
+          <Property Name="OrgID" Type="Guid" />
+          <Property Name="QQ" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="V_UserMenus">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="UserID" Type="Guid" Nullable="false" />
+          <Property Name="UserCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ModuleName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ModuleCode" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Url" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ParentID" Type="Guid" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="GameSkin">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GameID" Type="Int32" />
+          <Property Name="RoleID" Type="Int32" />
+          <Property Name="SkinID" Type="Int32" />
+          <Property Name="BuyTime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="GameSkinInfo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SkinName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SkinLeve" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SkinType" Type="Int32" />
+          <Property Name="SkinPrice" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SkinLinePrice" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Job">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="JobName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="JobCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+          <Property Name="IsDel" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="OrganizationStructure">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="OrgName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="OrgCode" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Leve" Type="Int32" />
+          <Property Name="ParentID" Type="Guid" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+          <Property Name="IsParent" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="PlayerRoleInfo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PlayerID" Type="Int32" />
+          <Property Name="GameID" Type="Int32" />
+          <Property Name="RoleID" Type="Int32" />
+          <Property Name="KillNumber" Type="Int32" />
+          <Property Name="RoleCombat" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Appellation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BuyTime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="RoleSkill">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleID" Type="Int32" />
+          <Property Name="SkillID" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Skill">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CoolingTime" Type="Double" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HengJiuGameModelStoreContainer" CdmEntityContainer="HengJiuGameEntities">
+          <EntitySetMapping Name="GameRole">
+            <EntityTypeMapping TypeName="HengJiuGameModel.GameRole">
+              <MappingFragment StoreEntitySet="GameRole">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="GameID" ColumnName="GameID" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="Lines" ColumnName="Lines" />
+                <ScalarProperty Name="RoleType" ColumnName="RoleType" />
+                <ScalarProperty Name="Sex" ColumnName="Sex" />
+                <ScalarProperty Name="ShelfTime" ColumnName="ShelfTime" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemResourceModule">
+            <EntityTypeMapping TypeName="HengJiuGameModel.SystemResourceModule">
+              <MappingFragment StoreEntitySet="SystemResourceModule">
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="ParentID" ColumnName="ParentID" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+                <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
+                <ScalarProperty Name="ModuleCode" ColumnName="ModuleCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Role">
+            <EntityTypeMapping TypeName="HengJiuGameModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="RoleCode" ColumnName="RoleCode" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoleResourceModule">
+            <EntityTypeMapping TypeName="HengJiuGameModel.RoleResourceModule">
+              <MappingFragment StoreEntitySet="RoleResourceModule">
+                <ScalarProperty Name="ResourceModuleId" ColumnName="ResourceModuleId" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_RoleMenus">
+            <EntityTypeMapping TypeName="HengJiuGameModel.V_RoleMenus">
+              <MappingFragment StoreEntitySet="V_RoleMenus">
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
+                <ScalarProperty Name="RoleCode" ColumnName="RoleCode" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_Player">
+            <EntityTypeMapping TypeName="HengJiuGameModel.V_Player">
+              <MappingFragment StoreEntitySet="V_Player">
+                <ScalarProperty Name="LastLoginTime" ColumnName="LastLoginTime" />
+                <ScalarProperty Name="RegisterTime" ColumnName="RegisterTime" />
+                <ScalarProperty Name="HistoryLeve" ColumnName="HistoryLeve" />
+                <ScalarProperty Name="CurrentLeve" ColumnName="CurrentLeve" />
+                <ScalarProperty Name="PeakIntegral" ColumnName="PeakIntegral" />
+                <ScalarProperty Name="VIPLeve" ColumnName="VIPLeve" />
+                <ScalarProperty Name="GameArea" ColumnName="GameArea" />
+                <ScalarProperty Name="GameName" ColumnName="GameName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Game">
+            <EntityTypeMapping TypeName="HengJiuGameModel.Game">
+              <MappingFragment StoreEntitySet="Game">
+                <ScalarProperty Name="ShelfTime" ColumnName="ShelfTime" />
+                <ScalarProperty Name="GameArea" ColumnName="GameArea" />
+                <ScalarProperty Name="GameName" ColumnName="GameName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PlayerGame">
+            <EntityTypeMapping TypeName="HengJiuGameModel.PlayerGame">
+              <MappingFragment StoreEntitySet="PlayerGame">
+                <ScalarProperty Name="LastLoginTime" ColumnName="LastLoginTime" />
+                <ScalarProperty Name="RegisterTime" ColumnName="RegisterTime" />
+                <ScalarProperty Name="HistoryLeve" ColumnName="HistoryLeve" />
+                <ScalarProperty Name="CurrentLeve" ColumnName="CurrentLeve" />
+                <ScalarProperty Name="PeakIntegral" ColumnName="PeakIntegral" />
+                <ScalarProperty Name="VIPLeve" ColumnName="VIPLeve" />
+                <ScalarProperty Name="GameID" ColumnName="GameID" />
+                <ScalarProperty Name="PlayerID" ColumnName="PlayerID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PlayerInfo">
+            <EntityTypeMapping TypeName="HengJiuGameModel.PlayerInfo">
+              <MappingFragment StoreEntitySet="PlayerInfo">
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="Age" ColumnName="Age" />
+                <ScalarProperty Name="Sex" ColumnName="Sex" />
+                <ScalarProperty Name="HeadImage" ColumnName="HeadImage" />
+                <ScalarProperty Name="NickName" ColumnName="NickName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_UsersRole">
+            <EntityTypeMapping TypeName="HengJiuGameModel.V_UsersRole">
+              <MappingFragment StoreEntitySet="V_UsersRole">
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="UserCode" ColumnName="UserCode" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserRole">
+            <EntityTypeMapping TypeName="HengJiuGameModel.UserRole">
+              <MappingFragment StoreEntitySet="UserRole">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="HengJiuGameModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="QQ" ColumnName="QQ" />
+                <ScalarProperty Name="OrgID" ColumnName="OrgID" />
+                <ScalarProperty Name="JobId" ColumnName="JobId" />
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Tel" ColumnName="Tel" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="NativePlace" ColumnName="NativePlace" />
+                <ScalarProperty Name="BirthDay" ColumnName="BirthDay" />
+                <ScalarProperty Name="Sex" ColumnName="Sex" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="UserCode" ColumnName="UserCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="V_UserMenus">
+            <EntityTypeMapping TypeName="HengJiuGameModel.V_UserMenus">
+              <MappingFragment StoreEntitySet="V_UserMenus">
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="ParentID" ColumnName="ParentID" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+                <ScalarProperty Name="ModuleCode" ColumnName="ModuleCode" />
+                <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="UserCode" ColumnName="UserCode" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GameSkin">
+            <EntityTypeMapping TypeName="HengJiuGameModel.GameSkin">
+              <MappingFragment StoreEntitySet="GameSkin">
+                <ScalarProperty Name="BuyTime" ColumnName="BuyTime" />
+                <ScalarProperty Name="SkinID" ColumnName="SkinID" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="GameID" ColumnName="GameID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GameSkinInfo">
+            <EntityTypeMapping TypeName="HengJiuGameModel.GameSkinInfo">
+              <MappingFragment StoreEntitySet="GameSkinInfo">
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="SkinLinePrice" ColumnName="SkinLinePrice" />
+                <ScalarProperty Name="SkinPrice" ColumnName="SkinPrice" />
+                <ScalarProperty Name="SkinType" ColumnName="SkinType" />
+                <ScalarProperty Name="SkinLeve" ColumnName="SkinLeve" />
+                <ScalarProperty Name="SkinName" ColumnName="SkinName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Job">
+            <EntityTypeMapping TypeName="HengJiuGameModel.Job">
+              <MappingFragment StoreEntitySet="Job">
+                <ScalarProperty Name="IsDel" ColumnName="IsDel" />
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="JobCode" ColumnName="JobCode" />
+                <ScalarProperty Name="JobName" ColumnName="JobName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrganizationStructure">
+            <EntityTypeMapping TypeName="HengJiuGameModel.OrganizationStructure">
+              <MappingFragment StoreEntitySet="OrganizationStructure">
+                <ScalarProperty Name="IsParent" ColumnName="IsParent" />
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="ParentID" ColumnName="ParentID" />
+                <ScalarProperty Name="Leve" ColumnName="Leve" />
+                <ScalarProperty Name="OrgCode" ColumnName="OrgCode" />
+                <ScalarProperty Name="OrgName" ColumnName="OrgName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PlayerRoleInfo">
+            <EntityTypeMapping TypeName="HengJiuGameModel.PlayerRoleInfo">
+              <MappingFragment StoreEntitySet="PlayerRoleInfo">
+                <ScalarProperty Name="BuyTime" ColumnName="BuyTime" />
+                <ScalarProperty Name="Appellation" ColumnName="Appellation" />
+                <ScalarProperty Name="RoleCombat" ColumnName="RoleCombat" />
+                <ScalarProperty Name="KillNumber" ColumnName="KillNumber" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="GameID" ColumnName="GameID" />
+                <ScalarProperty Name="PlayerID" ColumnName="PlayerID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoleSkill">
+            <EntityTypeMapping TypeName="HengJiuGameModel.RoleSkill">
+              <MappingFragment StoreEntitySet="RoleSkill">
+                <ScalarProperty Name="SkillID" ColumnName="SkillID" />
+                <ScalarProperty Name="RoleID" ColumnName="RoleID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Skill">
+            <EntityTypeMapping TypeName="HengJiuGameModel.Skill">
+              <MappingFragment StoreEntitySet="Skill">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="CoolingTime" ColumnName="CoolingTime" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="无" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

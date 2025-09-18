@@ -1,0 +1,175 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Upload</title>
+    <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="c1">
+        <fieldset class="layui-elem-field">
+            <legend>导入说明</legend>
+            <div class="layui-field-box">
+                <span>
+                    填写须知：<br />
+                    1.不能在本 excel 信息类别进行增加、删除、修改，否则无法正确匹配数据；<br />
+                    2.红色字段为必填字段，黑色字段为选填字段；<br />
+                </span>
+                <span>
+                    下载模板：
+                    <a href="~/Content/templet/导入模板.xlsx">导入模板下载.xlsx</a>
+                </span>
+            </div>
+        </fieldset>
+    </div>
+    <div class="c2">
+        <fieldset class="layui-elem-field">
+            <legend>导入</legend>
+            <div class="layui-field-box">
+                <div class="layui-btn-container">
+                    <button type="button" class="layui-btn layui-btn-normal" id="ID-upload-demo-choose">选择文件</button>
+                    <button type="button" class="layui-btn" id="ID-upload-demo-action" onclick="Add()">开始上传</button>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="c3">
+        <table id="UploadTable" lay-filter="UploadTable"></table>
+
+
+    </div>
+
+    <script src="~/Content/layui/layui.js"></script>
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script>
+        layui.use(['upload', 'table', 'layer'], function () {
+            var upload = layui.upload;
+            var table = layui.table;
+            var layer = layui.layer;
+
+            // 渲染表格
+            var tableIns = table.render({
+                elem: "#UploadTable",
+                data: [],
+                cols: [[
+                    { field: 'UserCode', title: '员工账号', width: 200 },
+                    {
+                        field: 'Desc',
+                        title: '导入状态',
+                        width: 300,
+                        templet: function (d) {
+                            if (d.Success) {
+                                return '<span style="color:green">导入成功</span>';
+                            } else {
+                                return '<span style="color:red">导入失败: ' + d.Desc + '</span>';
+                            }
+                        }
+                    }
+                ]],
+                page: false,
+                limit: 100
+            });
+
+            // 渲染上传组件
+            upload.render({
+                elem: '#ID-upload-demo-choose',
+                url: '/JobManage/Upload',
+                auto: false,
+                accept: 'file',
+                exts: 'xls|xlsx',
+                bindAction: '#ID-upload-demo-action',
+                done: function (res) {
+                    if (res.success) {
+                        layer.msg('上传处理完成');
+
+                        // 更新表格数据
+                        tableIns.reload({
+                            data: res.data || []
+                        });
+
+                        // 自动调用保存接口
+                        $.ajax({
+                            url: '/JobManage/SaveUpload',
+                            type: 'post',
+                            data: { identification: res.identification },
+                            dataType: 'json',
+                            success: function (saveRes) {
+                                if (saveRes.code === 0) {
+                                    layer.msg(saveRes.msg, { icon: 1 });
+                                } else {
+                                    layer.msg(saveRes.msg, { icon: 5 });
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                layer.msg('保存失败：' + error, { icon: 5 });
+                            }
+                        });
+
+                    } else {
+                        layer.msg('上传失败: ' + res.message, { icon: 5 });
+                    }
+                    console.log(res);
+                },
+                error: function () {
+                    layer.msg('网络错误，请重试', { icon: 5 });
+                }
+            });
+
+
+            // 将Add函数绑定到window对象，使其成为全局函数
+            window.Add = function () {
+                // 获取当前登录用户的UserCode，这里需要根据实际情况修改获取方式
+                // 例如从隐藏域获取：var userCode = $('#userCode').val();
+                var userCode = window.currentUser ? window.currentUser.UserCode : '';
+
+                if (!userCode) {
+                    layer.msg('无法获取用户信息，请重新登录', { icon: 5 });
+                    return;
+                }
+
+                // 构造identification参数，与后端Session的键名保持一致
+                var identification = 'Upload' + userCode;
+
+                // 显示加载层
+                var loadingIndex = layer.load(2);
+
+                // 发送AJAX请求保存数据
+                $.ajax({
+                    url: '/JobManage/SaveUpload',
+                    type: 'post',
+                    data: {
+                        identification: identification
+                    },
+                    dataType: 'json',
+                    success: function (res) {
+                        // 关闭加载层
+                        layer.close(loadingIndex);
+
+                        if (res.code === 0) {
+                            layer.msg(res.msg, { icon: 1 }, function () {
+                                // 保存成功后可以刷新页面或进行其他操作
+                                parent.Search();
+                                // location.reload();
+                            });
+                        } else {
+                            layer.msg(res.msg, { icon: 5 });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        // 关闭加载层
+                        layer.close(loadingIndex);
+                        layer.msg('保存失败：' + error, { icon: 5 });
+                        console.error('保存数据时发生错误：', error);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

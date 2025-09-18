@@ -5,12 +5,62 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="TC_HengJiuGame_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Job">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="JobName" Type="varchar" MaxLength="50" />
+          <Property Name="JobCode" Type="varchar" MaxLength="50" />
+          <Property Name="IsDel" Type="bit" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="RoleName" Type="varchar" MaxLength="50" />
+          <Property Name="RoleCode" Type="varchar" MaxLength="50" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="ModifyDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="RoleResourceModule">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="RID" Type="uniqueidentifier" />
+          <Property Name="MID" Type="uniqueidentifier" />
+        </EntityType>
         <EntityType Name="T_Menus">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
           <Property Name="MenusName" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="T_Organizational_structure">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="OrgCode" Type="varchar" MaxLength="50" />
+          <Property Name="OrgName" Type="varchar" MaxLength="50" />
+          <Property Name="ParentId" Type="uniqueidentifier" />
+          <Property Name="Leve" Type="int" />
+        </EntityType>
+        <EntityType Name="T_System_resource_Module">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="ModuleCode" Type="varchar" MaxLength="200" />
+          <Property Name="ModuleName" Type="varchar" MaxLength="200" />
+          <Property Name="Url" Type="varchar" MaxLength="200" />
+          <Property Name="Type" Type="int" />
+          <Property Name="ParentID" Type="uniqueidentifier" />
         </EntityType>
         <EntityType Name="T_Users">
           <Key>
@@ -32,7 +82,12 @@
           <Property Name="ModifyDate" Type="datetime" />
         </EntityType>
         <EntityContainer Name="TC_HengJiuGame_DBModelStoreContainer">
+          <EntitySet Name="Job" EntityType="Self.Job" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoleResourceModule" EntityType="Self.RoleResourceModule" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="T_Menus" EntityType="Self.T_Menus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_Organizational_structure" EntityType="Self.T_Organizational_structure" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="T_System_resource_Module" EntityType="Self.T_System_resource_Module" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="T_Users" EntityType="Self.T_Users" Schema="dbo" store:Type="Tables" />
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -61,6 +116,11 @@
         <EntityContainer Name="TC_HengJiuGame_DBEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="T_Users" EntityType="Self.T_Users" />
           <EntitySet Name="T_Menus" EntityType="TC_HengJiuGame_DBModel.T_Menus" />
+          <EntitySet Name="Job" EntityType="TC_HengJiuGame_DBModel.Job" />
+          <EntitySet Name="T_Organizational_structure" EntityType="TC_HengJiuGame_DBModel.T_Organizational_structure" />
+          <EntitySet Name="Role" EntityType="TC_HengJiuGame_DBModel.Role" />
+          <EntitySet Name="RoleResourceModule" EntityType="TC_HengJiuGame_DBModel.RoleResourceModule" />
+          <EntitySet Name="T_System_resource_Module" EntityType="TC_HengJiuGame_DBModel.T_System_resource_Module" />
         </EntityContainer>
         <EntityType Name="T_Menus">
           <Key>
@@ -68,6 +128,56 @@
           </Key>
           <Property Name="ID" Type="Guid" Nullable="false" />
           <Property Name="MenusName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Job">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="JobName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="JobCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsDel" Type="Boolean" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="T_Organizational_structure">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="OrgName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OrgCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ParentId" Type="Guid" />
+          <Property Name="Leve" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RoleCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="RoleResourceModule">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="RID" Type="Guid" />
+          <Property Name="MID" Type="Guid" />
+        </EntityType>
+        <EntityType Name="T_System_resource_Module">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Guid" Nullable="false" />
+          <Property Name="ModuleCode" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="ModuleName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Url" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="Int32" />
+          <Property Name="ParentID" Type="Guid" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -99,6 +209,61 @@
             <EntityTypeMapping TypeName="TC_HengJiuGame_DBModel.T_Menus">
               <MappingFragment StoreEntitySet="T_Menus">
                 <ScalarProperty Name="MenusName" ColumnName="MenusName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Job">
+            <EntityTypeMapping TypeName="TC_HengJiuGame_DBModel.Job">
+              <MappingFragment StoreEntitySet="Job">
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="IsDel" ColumnName="IsDel" />
+                <ScalarProperty Name="JobCode" ColumnName="JobCode" />
+                <ScalarProperty Name="JobName" ColumnName="JobName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_Organizational_structure">
+            <EntityTypeMapping TypeName="TC_HengJiuGame_DBModel.T_Organizational_structure">
+              <MappingFragment StoreEntitySet="T_Organizational_structure">
+                <ScalarProperty Name="Leve" ColumnName="Leve" />
+                <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+                <ScalarProperty Name="OrgCode" ColumnName="OrgCode" />
+                <ScalarProperty Name="OrgName" ColumnName="OrgName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Role">
+            <EntityTypeMapping TypeName="TC_HengJiuGame_DBModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="RoleCode" ColumnName="RoleCode" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoleResourceModule">
+            <EntityTypeMapping TypeName="TC_HengJiuGame_DBModel.RoleResourceModule">
+              <MappingFragment StoreEntitySet="RoleResourceModule">
+                <ScalarProperty Name="MID" ColumnName="MID" />
+                <ScalarProperty Name="RID" ColumnName="RID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="T_System_resource_Module">
+            <EntityTypeMapping TypeName="TC_HengJiuGame_DBModel.T_System_resource_Module">
+              <MappingFragment StoreEntitySet="T_System_resource_Module">
+                <ScalarProperty Name="ParentID" ColumnName="ParentID" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+                <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
+                <ScalarProperty Name="ModuleCode" ColumnName="ModuleCode" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

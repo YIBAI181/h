@@ -28,6 +28,5 @@ namespace TC_HengJiuGame.Models
         public Nullable<bool> Status { get; set; }
         public Nullable<System.DateTime> CreateDate { get; set; }
         public Nullable<System.DateTime> ModifyDate { get; set; }
-        public DateTime CreateTime { get; internal set; }
     }
 }

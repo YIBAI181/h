@@ -27,5 +27,10 @@ namespace TC_HengJiuGame.Models
     
         public virtual DbSet<T_Users> T_Users { get; set; }
         public virtual DbSet<T_Menus> T_Menus { get; set; }
+        public virtual DbSet<Job> Job { get; set; }
+        public virtual DbSet<T_Organizational_structure> T_Organizational_structure { get; set; }
+        public virtual DbSet<Role> Role { get; set; }
+        public virtual DbSet<RoleResourceModule> RoleResourceModule { get; set; }
+        public virtual DbSet<T_System_resource_Module> T_System_resource_Module { get; set; }
     }
 }

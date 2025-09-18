@@ -1,0 +1,182 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+    <style>
+        .rolehrde{
+            display:none;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form-item" style="margin-top:30px;">
+        <fieldset class="layui-elem-field">
+            <legend>
+                <span class="layui-breadcrumb">
+                    <a href="">权限管理</a>
+                    <a><cite>员工角色管理</cite></a>
+                </span>
+            </legend>
+            <div class="layui-field-box">
+                <div class="layui-inline">
+                    <label class="layui-form-label">用户账号</label>
+                    <div class="layui-input-block">
+                        <input type="text" id="name" name="ModuleName" placeholder="" class="layui-input">
+                    </div>
+                </div>
+                <button type="button" class="layui-btn layui-btn-radius" onclick="Search()">
+                    <i class="layui-icon layui-icon-refresh-1"></i>查询
+                </button>
+            </div>
+        </fieldset>
+    </div>
+
+    <table class="layui-hide" id="jobtable" lay-filter="jobtable"></table>
+
+    <script type="text/html" id="barDemo">
+        <a class="layui-btn layui-btn-xs" lay-event="edit">设置角色</a>
+    </script> 
+
+    <div class="rolehrde">
+        <button type="button" class="layui-btn layui-btn-radius" onclick="SetRole()">
+            <i class="layui-icon layui-icon-refresh-1"></i>设置角色信息
+        </button>
+
+        <table class="layui-hide" id="roletable" lay-filter="roletable"></table>
+
+    </div>
+
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script src="~/Content/layui/layui.js"></script>
+    <script>
+        var tableIns,rid,uid;
+
+        layui.use(['table', 'layer', 'form'], function () {
+            var table = layui.table;
+            var layer = layui.layer;
+            form = layui.form;
+
+            tableIns = table.render({
+                elem: '#jobtable'
+                , url: '/UserRole/GetList'
+                , height: 480
+                , cols: [[
+                    { type: 'checkbox', fixed: 'left' }
+                    , { field: 'UserName', title: '用户名称' }
+                    , { field: 'UserCode', title: '用户代码' }
+                    , { field: 'RoleName', title: '权限列表' }
+
+                    , { fixed: 'right', title: '操作', toolbar: '#barDemo', width: 300 }
+                ]]
+                , page: true
+            });
+
+            //监听行工具事件
+            table.on('tool(jobtable)', function (obj) {
+                var data = obj.data;
+                //console.log(obj)
+                if (obj.event === 'edit') {
+
+                    rid = "";
+                    uid = data.UserID;
+                    layer.open({
+                        type: 1, // page 层类型
+                        area: ['600px', '400px'],
+                        title: '设置角色',
+                        shade: 0.6, // 遮罩透明度
+                        shadeClose: false, // 点击遮罩区域，关闭弹层
+                        maxmin: true, // 允许全屏最小化
+                        anim: 0, // 0-6 的动画形式，-1 不开启
+                        content: $(".rolehrde"),
+                        cancel: function (index, layero, that) {
+                            $(".rolehrde").hide();
+                        }
+                    });
+                    //角色列表
+                    tableIns = table.render({
+                        elem: '#roletable'
+                        , url: '/Role/GetList'
+                        , cols: [[
+                            { type: 'radio', fixed: 'left', width: 50 }
+                            , { field: 'RoleName', title: '角色名称', width: 280 }
+                            , { field: 'RoleCode', title: '角色代码', width: 260 }
+                        ]]
+                        , page: true
+                    });
+
+                    // 行单击事件( 双击事件为: rowDouble )
+                    table.on('row(roletable)', function (obj) {
+                        var data = obj.data; // 获取当前行数据
+
+                        console.log(data);
+                        rid = data.ID;
+                        // 标注当前点击行的选中状态
+                        obj.setRowChecked({
+                            type: 'radio' // radio 单选模式；checkbox 复选模式
+                        });
+                    });
+                }
+            });
+
+           
+            
+        });
+        //查询重载
+        function Search() {
+            // 确保 tableIns 已经被初始化
+
+            tableIns.reload({
+
+                where: {
+                    name: $("#name").val(), // 获取职位名称
+                },
+                page: { curr: 1 }
+            });
+
+        }
+
+        //角色添加
+        function SetRole() {
+
+            if (rid == "" || rid == null || uid == "" || uid == null) {
+                layer.msg("请刷新页面后重新设置", { icon: 5, time: 3000 });
+                return false;
+            }
+
+            // 提交事件
+            
+                // 此处可执行 Ajax 等操作
+            $.ajax({
+                url: "/UserRole/SetRoleInfo",
+                type: "post",
+                data: {rid : rid,uid : uid},
+                    success: function (res) {
+                        if (res.code == 0) {
+                            layer.msg(res.msg, { icon: 6, time: 2000 }, function () {
+                                layer.closeAll(); // 关闭所有类型的层
+                                Search();
+                                $(".rolehrde").hide();
+                            });
+                        } else {
+                            layer.msg(res.msg, { icon: 6, time: 3000 });
+                        }
+
+                    }
+                })
+                return false; // 阻止默认 form 跳转
+
+        }
+
+
+    </script>
+
+</body>
+</html>

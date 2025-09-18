@@ -1,0 +1,318 @@
+﻿
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+    <!-- 注意：如果你直接复制所有代码到本地，上述css路径需要改成你本地的 -->
+    <style>
+        .addHide {
+            display: none;
+        }
+
+        form {
+            margin: 10px 10px 10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form-item" style="margin-top:30px;">
+        <fieldset class="layui-elem-field">
+            <legend>
+                <span class="layui-breadcrumb">
+                    <a href="">首页</a>
+                    <a><cite>角色管理</cite></a>
+                </span>
+            </legend>
+            <div class="layui-field-box">
+                <div class="layui-inline">
+                    <label class="layui-form-label">英雄名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" id="name" name="name" placeholder="" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-inline">
+                    <label class="layui-form-label">游戏ID</label>
+                    <div class="layui-input-block">
+                        <input type="text" id="code" name="code" placeholder="" class="layui-input">
+                    </div>
+                </div>
+                <button type="button" class="layui-btn layui-btn-radius" onclick="Search()">
+                    <i class="layui-icon layui-icon-refresh-1"></i>查询
+                </button>
+                <button type="button" class="layui-btn layui-bg-orange " onclick="Add()">
+                    <i class="layui-icon layui-icon-addition"></i>添加
+                </button>
+            </div>
+        </fieldset>
+    </div>
+
+
+    <table class="layui-hide" id="game" lay-filter="jobtable"></table>
+
+    <script type="text/html" id="barDemo">
+        <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+        <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+    </script>
+
+    <div class="addHide">
+        <form class="layui-form layui-form-pane" lay-filter="demo-val-filter">
+            <input type="hidden" name="ID" value="" />
+            <div class="layui-form-item">
+                <label class="layui-form-label">英雄名称</label>
+                <div class="layui-input-block">
+                    <input type="text" id="RoleName" name="RoleName" autocomplete="off" placeholder="请输入英雄名称" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">游戏ID</label>
+                <div class="layui-input-block">
+                    <input type="text" id="GameID" name="GameID" autocomplete="off" placeholder="请输入游戏ID" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">台词</label>
+                <div class="layui-input-block">
+                    <input type="text" id="Lines" name="Lines" autocomplete="off" placeholder="请输入台词" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">类型</label>
+                <div class="layui-input-block">
+                    <input type="text" id="RoleType" name="RoleType" autocomplete="off" placeholder="请输入类型" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-inline">
+                    <label class="layui-form-label">性别</label>
+                    <div class="layui-input-block">
+                        <input type="radio" id="Sex1" name="Sex" value="男" title="男">
+                        <input type="radio" id="Sex2" name="Sex" value="女" title="女">
+                    </div>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">上线时间</label>
+                <div class="layui-input-block">
+                    <input type="text" id="ShelfTime" name="ShelfTime" autocomplete="off" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item" style="text-align:center">
+                <button class="layui-btn" lay-submit lay-filter="demo2">确认</button>
+                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script src="~/Content/layui/layui.js"></script>
+    <script>
+        var tableIns;
+
+
+        layui.use(['table', 'layer', 'form'], function () {
+            var table = layui.table;
+            var layer = layui.layer;
+            form = layui.form;
+            var laydate = layui.laydate; // 初始化日期模块
+
+            // 新增：绑定ShelfTime日期选择器
+            laydate.render({
+                elem: '#ShelfTime', // 绑定到ID为ShelfTime的输入框
+                format: 'yyyy-MM-dd', // 统一日期格式（与后端DateTime匹配）
+                placeholder: '请选择上线时间' // 提示文本
+            });
+
+            //解决时间戳
+            function formatAspNetDate(aspNetDate) {
+                // 处理空值情况
+                if (!aspNetDate) return "";
+
+                // 提取时间戳（匹配数字部分）
+                const timestampMatch = aspNetDate.match(/\d+/);
+                if (!timestampMatch) {
+                    return "无效日期";
+                }
+
+                // 转换为Date对象
+                const timestamp = parseInt(timestampMatch[0], 10);
+                const date = new Date(timestamp);
+
+                // 格式化日期为 YYYY-MM-DD HH:MM:SS
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const hours = String(date.getHours()).padStart(2, '0');
+                const minutes = String(date.getMinutes()).padStart(2, '0');
+                const seconds = String(date.getSeconds()).padStart(2, '0');
+
+                return `${year}-${month}-${day} `;
+            }
+
+            tableIns =table.render({
+                elem: '#game'
+                , url: '/Game/GameList'
+                , height: 480
+                , cols: [[
+                    { type: 'checkbox', fixed: 'left' }
+                    , { field: 'RoleName', title: '英雄名称' }
+                    , { field: 'GameID', title: '游戏ID' }
+                    , { field: 'Lines', title: '台词' }
+                    , { field: 'RoleType', title: '类型' }
+                    , {
+                        field: 'Sex', title: '性别',
+
+                    }
+                    , {
+                        field: 'ShelfTime', title: '上线时间',
+                        templet: function (d) {
+                            return formatAspNetDate(d.ShelfTime);
+                        }
+                    }
+                    
+                    , { fixed: 'right', title: '操作', toolbar: '#barDemo', width: 150 }
+                ]]
+                , page: true
+            });
+
+
+
+            //监听行工具事件
+            table.on('tool(jobtable)', function (obj) {
+                var data = obj.data;
+                //console.log(obj)
+                if (obj.event === 'del') {
+                    layer.confirm('真的删除行么', function (index) {
+                        console.log(data.ID)
+                        $.ajax({
+                            url: "/Game/UserDelete",
+                            type: "post",
+                            data: { ID: data.ID },
+                            success: function (res) {
+                                if (res.code == 0) {
+                                    layer.msg(res.msg, { icon: 6, time: 2000 }, function () {
+                                        layer.closeAll(); // 关闭所有类型的层
+                                        Search();
+                                    });
+                                } else {
+                                    layer.msg(res.msg, { icon: 6, time: 3000 });
+                                }
+                            }
+                        })
+
+                       @* obj.del();
+                        layer.close(index);*@
+                    });
+                } else if (obj.event === 'edit') {
+                    // 在此处输入 layer 的任意代码
+                    layer.open({
+                        type: 1, // page 层类型
+                        area: ['500px', '300px'],
+                        title: '添加职位',
+                        shade: 0.6, // 遮罩透明度
+                        shadeClose: false, // 点击遮罩区域，关闭弹层
+                        maxmin: true, // 允许全屏最小化
+                        anim: 0, // 0-6 的动画形式，-1 不开启
+                        content: $(".addHide"),
+                        cancel: function (index, layero, that) {
+                            $(".addHide").hide();
+                        }
+                    });
+                    console.log(data)
+                    //赋值
+                    form.val('demo-val-filter', {
+                        "RoleName": data.RoleName, // "name": "value"
+                        "GameID": data.GameID,
+                        "Lines": data.Lines,
+                        "RoleType": data.RoleType,
+                        "Sex": data.Sex ? "男" : "女",
+                        "ShelfTime": formatAspNetDate(data.ShelfTime),
+                        "ID": data.ID
+                    });
+                }
+            });
+
+
+            // 提交事件
+            form.on('submit(demo2)', function (data) {
+                var field = data.field; // 获取表单字段值
+                // 显示填写结果，仅作演示用
+                @*layer.alert(JSON.stringify(field), {
+                    title: '当前填写的字段值'
+                });*@
+                // 此处可执行 Ajax 等操作
+                $.ajax({
+                    url: "/Game/UsersSave",
+                    type: "post",
+                    data: field,
+                    success: function (res) {
+                        if (res.code == 0) {
+                            layer.msg(res.msg, { icon: 6, time: 2000 }, function () {
+                                layer.closeAll(); // 关闭所有类型的层
+                                Search();
+                                $(".addHide").hide();
+                            });
+                        } else {
+                            layer.msg(res.msg, { icon: 6, time: 3000 });
+                        }
+
+                    }
+                })
+                return false; // 阻止默认 form 跳转
+            });
+        });
+        //查询重载
+        function Search() {
+            // 确保 tableIns 已经被初始化
+
+                tableIns.reload({
+
+                    where: {
+                        name: $("#name").val(), // 获取职位名称
+                        code: $("#code").val()  // 获取职位代码
+                    },
+                    page: { curr: 1 }
+                });
+
+        }
+
+
+
+        //添加
+        function Add() {
+            $("#RoleName").val("");
+            $("#GameID").val("");
+            $("#Lines").val("");
+            $("#RoleType").val("");
+            form.val('demo-val-filter', { "Sex": "" });
+            $("#ShelfTime").val("");
+            $("#ID").val("");
+            layer.open({
+
+                type: 1, // page 层类型
+                area: ['500px', '300px'],
+                title: '添加职位',
+                shade: 0.6, // 遮罩透明度
+                shadeClose: false, // 点击遮罩区域，关闭弹层
+                maxmin: true, // 允许全屏最小化
+                anim: 0, // 0-6 的动画形式，-1 不开启
+                content: $(".addHide"),
+                cancel: function (index, layero, that) {
+                    $(".addHide").hide();
+                }
+            });
+        }
+
+    </script>
+
+</body>
+</html>

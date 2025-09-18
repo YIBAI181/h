@@ -1,0 +1,90 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Upload</title>
+    <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="layui-field-box">
+        <button type="button" class="layui-btn layui-bg-orange " onclick="Add()">
+            <i class="layui-icon layui-icon-addition"></i>保存选中项
+        </button>
+    </div>
+
+
+    <table class="layui-hide" id="jobtable" lay-filter="jobtable"></table>
+
+
+
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script src="~/Content/layui/layui.js"></script>
+    <script>
+        var treeTableIns;
+
+        layui.use(['table', 'layer', 'form'], function () {
+            var treeTable = layui.treeTable;
+            var layer = layui.layer;
+            form = layui.form;
+
+
+            treeTable.render({
+                elem: '#jobtable'
+                , url: '/Role/RoleList'
+                , height: 480
+                , where:{
+                    rid :'@ViewBag.RoleID'
+            }
+                , cols: [[
+                    { type: 'checkbox', fixed: 'left' }
+                    , { field: 'name', title: '模块名称' }
+                    , { field: 'url', title: '链接' }
+                ]]
+                , page: true
+            });
+
+        });
+
+        function Add() {
+            var data = layui.treeTable.checkStatus('jobtable').data;
+            console.log(data);
+            var nids = [];
+            for (var i = 0; i < data.length; i++) {
+                nids.push(data[i].id);
+            }
+
+            if (nids.length == 0) {
+                return layer.msg("请先选择一条数据", { icon: 5, time: 2000 });
+            }
+            var ids = nids.join(',');
+
+            console.log("角色ID：" + '@ViewBag.RoleID' + ",选中项集合：" + ids);
+
+            $.ajax({
+                url: "/Role/SaveRoleMenus",
+                type: "post",
+                data: { rid: '@ViewBag.RoleID', ids: ids },
+                success: function (res) {
+                    if (res.code == 0) {
+                        layer.msg(res.msg, { icon: 6, time: 2000 }, function () {
+                            parent.layer.closeAll(); // 关闭所有类型的层
+                            parent.Search();
+                        });
+                    } else {
+                        layer.msg(res.msg, { icon: 6, time: 3000 });
+                    }
+                }
+            })
+        }
+
+    </script>
+
+</body>
+</html>

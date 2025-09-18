@@ -12,7 +12,7 @@ namespace TC_HengJiuGame.Controllers
     public class LoginController : Controller
     {
 
-        TC_HengJiuGame_DBEntities db = new TC_HengJiuGame_DBEntities();
+        HengJiuGameEntities db = new HengJiuGameEntities();
 
         ReturnJsonData returnJsonData = new ReturnJsonData(); 
         // GET: 登录视图
@@ -23,18 +23,18 @@ namespace TC_HengJiuGame.Controllers
             return View();
         }
         //登陆验证
-        public ActionResult VerifyLogin(T_Users model)
+        public ActionResult VerifyLogin(Users model)
         {
            
             try
             {
-                var entity = db.T_Users.Where(a => a.UserCode == model.UserCode && a.PassWord == model.PassWord).FirstOrDefault();
+                var entity = db.Users.Where(a => a.UserCode == model.UserCode && a.Password == model.Password).FirstOrDefault();
                 if (entity != null)
                 {
                     
                     returnJsonData.code = 0;
                     returnJsonData.msg = "登陆成功";
-                    Session["T_Users"] = entity;
+                    Session["Users"] = entity;
                 }
                 else
                 {
@@ -59,7 +59,7 @@ namespace TC_HengJiuGame.Controllers
         }
         //注册视图
         [HttpPost]
-        public ActionResult Add(T_Users model)
+        public ActionResult Add(Users model)
         {
             try
             {
@@ -69,7 +69,7 @@ namespace TC_HengJiuGame.Controllers
                 model.CreateDate = DateTime.Now;
                 model.ModifyDate = DateTime.Now;
 
-                db.T_Users.Add(model);
+                db.Users.Add(model);
                 if (db.SaveChanges() > 0)
                 {
                     returnJsonData.code = 0;

@@ -13,4 +13,15 @@ namespace TC_HengJiuGame.Models
 
         public object data { get; set; }
     }
+
+    public class ReturnJsonListData
+    {
+        public int code { get; set; }
+
+        public string msg { get; set; }
+
+        public int count { get; set; }
+
+        public IEnumerable<object> data { get; set; }
+    }
 }

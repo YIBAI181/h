@@ -1,0 +1,365 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+    <style>
+        .addHide, .ADD {
+            display: none;
+        }
+
+        form {
+            margin: 10px 10px 10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form-item" style="margin-top:30px;">
+        <fieldset class="layui-elem-field">
+            <legend>
+                <span class="layui-breadcrumb">
+                    <a href="">权限管理</a>
+                    <a><cite>菜单管理</cite></a>
+                </span>
+            </legend>
+            <div class="layui-field-box">
+                <div class="layui-inline">
+                    <label class="layui-form-label">菜单名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" id="name" name="ModuleName" placeholder="" class="layui-input">
+                    </div>
+                </div>
+                <button type="button" class="layui-btn layui-btn-radius" onclick="Search()">
+                    <i class="layui-icon layui-icon-refresh-1"></i>查询
+                </button>
+                <button type="button" class="layui-btn layui-bg-orange " onclick="Add()">
+                    <i class="layui-icon layui-icon-addition"></i>添加
+                </button>
+            </div>
+        </fieldset>
+    </div>
+
+    <table class="layui-hide" id="jobtable" lay-filter="jobtable"></table>
+    @*添加页面*@
+    <div class="ADD">
+        <form class="layui-form layui-form-pane" lay-filter="demo3-form">
+            <input type="hidden" name="ID" value="" />
+            <div class="layui-form-item">
+                <label class="layui-form-label">模块名称</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ModuleName" autocomplete="off" placeholder="请输入模块名称" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">模块代码</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ModuleCode" autocomplete="off" placeholder="请输入模块代码" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item" style="text-align:center">
+                <button class="layui-btn" lay-submit lay-filter="demo3">确认</button>
+                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+            </div>
+        </form>
+    </div>
+    @*修改页面*@
+    <div class="addHide">
+        <form class="layui-form layui-form-pane" lay-filter="demo-val-filter">
+            <input type="hidden" name="ID" value="" />
+            <input type="hidden" name="ParentId" value="" />
+            <div class="layui-form-item">
+                <label class="layui-form-label">父级模块名称</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ProModuleName" autocomplete="off"  lay-verify="required" readonly disabled class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">父级模块代码</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ProModuleCode" autocomplete="off"  lay-verify="required" readonly disabled class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">当前级别</label>
+                <div class="layui-input-block">
+                    <input type="text" id="type" name="Type" autocomplete="off" placeholder="请输入当前级别" lay-verify="required" readonly disabled class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">模块名称</label>
+                <div class="layui-input-block">
+                    <input type="text" id="modulename" name="ModuleName" autocomplete="off" placeholder="请输入模块名称" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">模块代码</label>
+                <div class="layui-input-block">
+                    <input type="text" id="modulecode" name="ModuleCode" autocomplete="off" placeholder="请输入模块代码" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">链接</label>
+                <div class="layui-input-block">
+                    <input type="text" id="url" name="Url" autocomplete="off" placeholder="请输入链接" lay-verify="required" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item" style="text-align:center">
+                <button class="layui-btn" lay-submit lay-filter="demo2">确认</button>
+                <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+            </div>
+        </form>
+    </div>
+
+    <script type="text/html" id="barDemo">
+        <a class="layui-btn layui-btn-warm layui-btn-xs" lay-event="addChild">新增</a>
+        <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+        <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+    </script>
+    <script src="~/Scripts/jquery-3.4.1.js"></script>
+    <script src="~/Content/layui/layui.js"></script>
+    <script>
+        var treeTableIns;
+
+        layui.use(['table', 'layer', 'form'], function () {
+            var treeTable = layui.treeTable;
+            var layer = layui.layer;
+            form = layui.form;
+
+
+            treeTableIns = treeTable.render({
+                elem: '#jobtable'
+                , url: '/Resource/GetList'
+                , height: 480
+                , cols: [[
+                    { type: 'checkbox', fixed: 'left' }
+                    , { field: 'name', title: '模块名称' }
+                    , { field: 'code', title: '模块代码' }
+                    , {
+                        field: 'Type', title: '等级',
+                        templet: function (d) {
+                            var StrMsg = "";
+                            switch (d.type) {
+                                case 0:
+                                    StrMsg = '菜单'
+                                    break;
+                                default:
+                                    StrMsg = '其他'
+                                    break;
+                            }
+                            return StrMsg;
+                        }
+                    }
+                    , { field: 'url', title: '链接' }
+                    , { fixed: 'right', title: '操作', toolbar: '#barDemo', width: 200 }
+                ]]
+                , page: true
+            });
+            //监听行工具事件
+            treeTable.on('tool(jobtable)', function (obj) {
+                var data = obj.data;
+                //console.log(obj)
+                if (obj.event === 'del') {
+                    if (data.isParent == true) {
+                        layer.msg("当前数据集下有子集，请先删除子集", { icon: 5, time: 2000 });
+                        return false
+                    }
+                    layer.confirm('真的删除行么', function (index) {
+                        console.log(data.id)
+                        $.ajax({
+                            url: "/Resource/Delete",
+                            type: "post",
+                            data: { ID: data.id },
+                            success: function (res) {
+                                if (res.code == 0) {
+                                    layer.msg(res.msg, { icon: 6, time: 2000 }, function () {
+                                        layer.closeAll(); // 关闭所有类型的层
+                                        Search();
+                                    });
+                                } else {
+                                    layer.msg(res.msg, { icon: 6, time: 3000 });
+                                }
+                            }
+                        })
+                    });
+                }
+                else if (obj.event === 'edit') {
+                    // 在此处输入 layer 的任意代码
+                    layer.open({
+                        type: 1, // page 层类型
+                        area: ['900px', '600px'],
+                        title: '修改机构',
+                        shade: 0.6, // 遮罩透明度
+                        shadeClose: false, // 点击遮罩区域，关闭弹层
+                        maxmin: true, // 允许全屏最小化
+                        anim: 0, // 0-6 的动画形式，-1 不开启
+                        content: $(".addHide"),
+                        cancel: function (index, layero, that) {
+                            $(".addHide").hide();
+                        }
+                    });
+                    if (data.type == 0) {
+                        form.val('demo-val-filter', {
+                            "ID": data.id,
+                            "ProModuleName": data.name,
+                            "ProModuleCode": data.code,
+                            "ModuleName": data.name,
+                            "ModuleCode": data.code,
+                            "ParentID": data.parentId,
+                            "Type": data.type,
+                            "Url": data.url
+
+                        });
+                    } else {
+                        $.ajax({
+                            url: "/Resource/GetInfo?id=" + data.parentId,
+                            type: "get",
+                            success: function (res) {
+                                if (res.code == 0) {
+                                    var entity = res.data;
+                                    form.val('demo-val-filter', {
+                                        "ID": data.id,
+                                        "ProModuleName": entity.ModuleName,
+                                        "ProModuleCode": entity.ModuleCode,
+                                        "ModuleName": data.name,
+                                        "ModuleCode": data.code,
+                                        "ParentID": data.parentId,
+                                        "Type": data.type,
+                                        "Url": data.url
+
+                                    });
+                                } else {
+                                    layer.msg("(" + data.name + ")数据错误", { icon: 6, time: 2000 }, function () {
+                                        layer.closeAll(); // 关闭所有类型的层
+                                        Search();
+                                        $(".addHide").hide();
+                                    });
+                                }
+                            }
+                        })
+
+                    }
+                }
+                else if (obj.event === 'addChild') {
+                    $("#modulename").val("");
+                    $("#modulecode").val("");
+                    layer.open({
+                        type: 1, // page 层类型
+                        area: ['900px', '600px'],
+                        title: '添加机构',
+                        shade: 0.6, // 遮罩透明度
+                        shadeClose: false, // 点击遮罩区域，关闭弹层
+                        maxmin: true, // 允许全屏最小化
+                        anim: 0, // 0-6 的动画形式，-1 不开启
+                        content: $(".addHide"),
+                        cancel: function (index, layero, that) {
+                            $(".addHide").hide();
+                        }
+
+                    });
+                    var type1 = data.type;
+                    //赋值
+                    form.val('demo-val-filter', {
+                        "ProModuleName": data.name,
+                        "ProModuleCode": data.code,
+                        "ModuleName": "",
+                        "ModuleCode": "",
+                        "ParentID": data.id,
+                        "Type": type1 + 1
+                    });
+
+                }
+            });
+            // 提交事件
+            form.on('submit(demo2)', function (data) {
+                var field = data.field; // 获取表单字段值
+                // 显示填写结果，仅作演示用
+                layer.alert(JSON.stringify(field), {
+                    title: '当前填写的字段值'
+                });
+                // 此处可执行 Ajax 等操作
+                $.ajax({
+                    url: "/Resource/Save",
+                    type: "post",
+                    data: field,
+                    success: function (res) {
+                        if (res.code == 0) {
+                            layer.msg(res.msg, { icon: 6, time: 2000 }, function () {
+                                layer.closeAll(); // 关闭所有类型的层
+                                Search();
+                                $(".addHide").hide();
+                            });
+                        } else {
+                            layer.msg(res.msg, { icon: 6, time: 3000 });
+                        }
+
+                    }
+                })
+                return false; // 阻止默认 form 跳转
+            });
+            //顶级添加
+            form.on('submit(demo3)', function (data) {
+
+                var field = data.field; // 获取表单字段值
+
+                console.log(field);
+                // 发送AJAX请求
+                $.ajax({
+                    url: "/Resource/Add",
+                    type: "POST",
+                    data: field,
+                    success: function (res) {
+
+                        if (res.code == 0) {
+                            layer.msg(res.msg, { icon: 6, time: 2000 }, function () {
+                                layer.closeAll(); // 关闭所有类型的层
+                                Search();
+                                $(".ADD").hide();
+                            });
+                        } else {
+                            layer.msg(res.msg, { icon: 2 });
+                        }
+                    }
+                });
+
+                return false; // 阻止默认 form 跳转
+            });
+            function Search() {
+                treeTableIns.reload({
+                    where: {
+                        name: $("#name").val(),
+                        code: $("#code").val()
+                    },
+                    page: { curr: 1 }
+                });
+            }
+        });
+        function Add() {
+            
+            layer.open({
+
+                type: 1, // page 层类型
+                area: ['500px', '400px'],
+                title: '添加机构',
+                shade: 0.6, // 遮罩透明度
+                shadeClose: false, // 点击遮罩区域，关闭弹层
+                maxmin: true, // 允许全屏最小化
+                anim: 0, // 0-6 的动画形式，-1 不开启
+                content: $(".ADD"),
+                cancel: function (index, layero, that) {
+                    $(".ADD").hide();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

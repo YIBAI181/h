@@ -9,9 +9,9 @@ namespace TC_HengJiuGame.Controllers
 {
     public class LoginFitterController : ActionFilterAttribute
     {
-        public static T_Users t = null;
+        /*public static T_Users t = null;*/
         // GET: LoginFitter
-        public override void OnActionExecuting(ActionExecutingContext filterContext)
+        /*public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             var sessionInfo = System.Web.HttpContext.Current.Session["T_Users"];
             if (sessionInfo != null)
@@ -24,7 +24,22 @@ namespace TC_HengJiuGame.Controllers
             {
                 filterContext.Result = new RedirectResult("/Login/Index");
             }
+        }*/
+        public static Users t = null;
+        // GET: LoginFitter
+        public override void OnActionExecuting(ActionExecutingContext filterContext)
+        {
+            var sessionInfo = System.Web.HttpContext.Current.Session["Users"];
+            if (sessionInfo != null)
+            {
+                Users t_Users = sessionInfo as Users;
+
+                t = t_Users;
+            }
+            else
+            {
+                filterContext.Result = new RedirectResult("/Login/Index");
+            }
         }
-        
     }
 }

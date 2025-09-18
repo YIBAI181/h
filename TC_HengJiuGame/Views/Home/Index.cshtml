@@ -1,6 +1,7 @@
 ﻿@using TC_HengJiuGame.Models;
+@using TC_HengJiuGame.Controllers.Utilities;
 @{
-    T_Users t_Users = new T_Users();
+    Users t_Users = new Users();
     if (ViewBag.UserModel != null)
     {
         t_Users = ViewBag.UserModel;
@@ -16,8 +17,45 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="~/Content/layui/css/layui.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <script>
+        // Tailwind配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-blue': '#0066cc',
+                        'cyber-purple': '#663399',
+                        'cyber-pink': '#cc0066',
+                        'cyber-light': '#ffffff',
+                    },
+                    fontFamily: {
+                        cyber: ['Orbitron', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+       
+            .particle-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+            }
+        
+    </style>
+
 </head>
-<body>
+<body class="bg-cyber-dark overflow-hidden">
+
     <div class="layui-layout layui-layout-admin">
         <div class="layui-header">
             <div class="layui-logo layui-hide-xs layui-bg-black">恒久游戏管理系统</div>
@@ -30,11 +68,12 @@
 
 
             </ul>
-            <ul class="layui-nav layui-layout-right">
-                <li class="layui-nav-item layui-hide layui-show-sm-inline-block">
-                    <a href="javascript:;">
+            <ul class="layui-nav layui-layout-right" >
+                <li class="layui-nav-item layui-hide layui-show-sm-inline-block" style="margin-right: 50px;padding-right:20px;">
+                    <a href="javascript:;" class="flex items-center gap-2" >
                         <img src="//unpkg.com/outeres@0.0.10/img/layui/icon-v2.png" class="layui-nav-img">
-                        @t_Users.UserName
+                        <span>@t_Users.UserName</span>
+                        
                     </a>
                     <dl class="layui-nav-child">
                         <dd><a onclick="Revise()">个人资料修改</a></dd>
@@ -47,48 +86,52 @@
         </div>
         <div class="layui-side layui-bg-black">
             <div class="layui-side-scroll">
+               
                 <!-- 左侧导航区域（可配合layui已有的垂直导航） -->
                 <ul class="layui-nav layui-nav-tree" lay-filter="test">
-                    <li class="layui-nav-item layui-nav-itemed">
-                        <a class="" href="javascript:;">基本信息管理</a>
-                        <dl class="layui-nav-child">
-                            <dd><a href="javascript:;">职位管理</a></dd>
-                            <dd><a href="javascript:;">组织机构管理</a></dd>
-                            <dd><a class="a" href="javascript:;">用户管理</a></dd>
+                   @* @foreach (var item in UserMrnus.GetMenusList().Where(a => a.ParentID == Guid.Empty).ToList())
+                    {
+                        <li class="layui-nav-item layui-nav-itemed">
+                            <a class="" href="javascript:;">@item.ModuleName</a>
 
-                        </dl>
-                    </li>
-                    <li class="layui-nav-item">
-                        <a href="javascript:;">权限管理</a>
-                        <dl class="layui-nav-child">
-                            <dd><a href="javascript:;">员工角色管理</a></dd>
-                            <dd><a href="javascript:;">角色菜单管理</a></dd>
-                            <dd><a href="javascript:;">菜单管理</a></dd>
-                        </dl>
-                    </li>
-                    <li class="layui-nav-item">
-                        <a href="javascript:;">游戏管理</a>
-                        <dl class="layui-nav-child">
-                            <dd><a href="javascript:;">游戏大类管理</a></dd>
-                            <dd><a href="javascript:;">游戏角色管理</a></dd>
-                            <dd><a href="javascript:;">游戏皮肤管理</a></dd>
-                            <dd><a href="javascript:;">...</a></dd>
-                            <dd><a href="javascript:;">...</a></dd>
-                        </dl>
-                    </li>
+                        </li>
+                    }*@
+
+
+                    <li class="layui-nav-item layui-nav-itemed">
+            <a class="" href="javascript:;">基本信息管理</a>
+            <dl class="layui-nav-child">
+                <dd><a onclick="ToUrl('JobManage')">职位管理</a></dd>
+                <dd><a onclick="ToUrl('OrgManage','Index')">组织机构管理</a></dd>
+                <dd><a onclick="ToUrl('JobManage','Users')">用户管理</a></dd>
+
+            </dl>
+        </li>
+        <li class="layui-nav-item">
+            <a href="javascript:;">权限管理</a>
+            <dl class="layui-nav-child">
+                <dd><a onclick="ToUrl('Role','Index')">员工角色管理</a></dd>
+                <dd><a onclick="ToUrl('UserRole','Index')">角色菜单管理</a></dd>
+                <dd><a onclick="ToUrl('Resource','Index')">菜单管理</a></dd>
+            </dl>
+        </li>
+        <li class="layui-nav-item">
+            <a href="javascript:;">游戏管理</a>
+            <dl class="layui-nav-child">
+                <dd><a onclick="ToUrl('Game','Play')">游戏大类管理</a></dd>
+                <dd><a onclick="ToUrl('Game','Index')">游戏角色管理</a></dd>
+                <dd><a href="javascript:;">游戏皮肤管理</a></dd>
+                <dd><a href="javascript:;">...</a></dd>
+                <dd><a href="javascript:;">...</a></dd>
+            </dl>
+        </li>
 
                 </ul>
             </div>
         </div>
         <div class="layui-body">
             <!-- 内容主体区域 -->
-            <div style="padding: 15px;">
-
-                <div class="layui-card layui-panel">
-
-                </div>
-                <br><br>
-            </div>
+            <iframe id="iframe" style="width:99%;height:99%;"></iframe>
         </div>
         <div class="layui-footer">
 
@@ -97,6 +140,11 @@
     <script src="~/Content/layui/layui.js"></script>
     <script src="~/Scripts/jquery-3.4.1.js"></script>
     <script>
+        layui.use(['element'], function () {
+            var element = layui.element;
+            element.render('nav', 'test');
+        });
+
 
         //JS
         layui.use(['element', 'layer', 'util'], function () {
@@ -144,21 +192,203 @@
         }
 
         function Exit() {
-            
-                $.ajax({
-                    url: '/Home/Index',
-                    type: 'POST',
-                    success: function () {
-                        window.location.href = '/Login/Index';
 
-                    }
-                });
+            $.ajax({
+                url: '/Home/Exit',
+                type: 'POST',
+                success: function () {
+                    window.location.href = '/Login/Index';
+
+                }
+            });
+        }
+        //动态跳转
+        function ToUrl(controller, action) {
+            if (!action) {
+                action = "Index"; // 如果没传 action，默认用 Index
+            }
+            $("#iframe").attr("src", "/" + controller + "/" + action);
+
+
         }
 
+    </script>
 
+    <canvas id="particleCanvas" class="particle-container"></canvas>
 
+    <script>
+        // 获取Canvas元素和上下文
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
 
+        // 设置Canvas尺寸为窗口大小
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
 
+        // 初始化时设置尺寸
+        resizeCanvas();
+
+        // 窗口大小改变时重新设置尺寸
+        window.addEventListener('resize', resizeCanvas);
+
+        // 粒子类
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1; // 粒子大小 1-4px
+                this.speedX = Math.random() * 0.5 - 0.25; // X方向速度
+                this.speedY = Math.random() * 0.5 - 0.25; // Y方向速度
+                this.color = this.getRandomColor();
+                this.originalColor = this.color;
+            }
+
+            // 获取随机的科幻风格颜色（深色系，适合白色背景）
+            getRandomColor() {
+                const colors = [
+                    'rgba(0, 102, 204, ', // 深蓝色
+                    'rgba(102, 51, 153, ', // 深紫色
+                    'rgba(204, 0, 102, '  // 深粉色
+                ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                return color + '0.8)';
+            }
+
+            // 更新粒子位置
+            update(mouse) {
+                // 粒子自主运动
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // 边界检测，超出边界后从另一边出现
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+
+                // 鼠标吸引力
+                if (mouse.x && mouse.y) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const force = 150 / distance; // 吸引力大小，距离越近吸引力越大
+
+                    // 如果粒子在鼠标影响范围内
+                    if (distance < 150) {
+                        this.x -= dx / distance * force * 0.3;
+                        this.y -= dy / distance * force * 0.3;
+
+                        // 鼠标附近的粒子变大并改变颜色
+                        this.size = Math.max(3, 5 - distance / 30);
+                        this.color = this.originalColor.replace('0.8', '1)');
+                    } else {
+                        // 远离鼠标后恢复原状
+                        this.size = Math.max(1, this.size - 0.05);
+                        this.color = this.originalColor;
+                    }
+                }
+            }
+
+            // 绘制粒子
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // 粒子数组
+        let particles = [];
+        const particleCount = 150; // 粒子数量
+
+        // 鼠标位置
+        const mouse = {
+            x: null,
+            y: null,
+            radius: 150
+        };
+
+        // 初始化粒子
+        function init() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        // 连接相近的粒子
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    // 如果粒子之间的距离小于设定值，则绘制连接线
+                    if (distance < 100) {
+                        // 距离越远，线条越细越透明
+                        const opacity = 1 - distance / 100;
+                        ctx.strokeStyle = `rgba(102, 51, 153, ${opacity * 0.3})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // 动画循环
+        function animate() {
+            // 半透明白色背景，创造拖尾效果
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 更新和绘制所有粒子
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update(mouse);
+                particles[i].draw();
+            }
+
+            // 连接粒子
+            connectParticles();
+
+            requestAnimationFrame(animate);
+        }
+
+        // 鼠标移动事件
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        // 鼠标离开窗口
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // 触摸设备支持
+        window.addEventListener('touchmove', (e) => {
+            e.preventDefault(); // 防止页面滚动
+            const touch = e.touches[0];
+            mouse.x = touch.clientX;
+            mouse.y = touch.clientY;
+        }, { passive: false });
+
+        window.addEventListener('touchend', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        // 初始化并启动动画
+        init();
+        animate();
     </script>
 </body>
+
 </html>

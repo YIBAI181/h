@@ -10,7 +10,7 @@ namespace TC_HengJiuGame.Controllers
     [LoginFitterController]
     public class HomeController : Controller
     {
-        TC_HengJiuGame_DBEntities db = new TC_HengJiuGame_DBEntities();
+        HengJiuGameEntities db = new HengJiuGameEntities(); 
         ReturnJsonData returnJsonData = new ReturnJsonData();
         public ActionResult Index()
         {
@@ -26,11 +26,11 @@ namespace TC_HengJiuGame.Controllers
 
         }
         //修改功能
-        public ActionResult Revision(T_Users t_Users)
+        public ActionResult Revision(Users t_Users)
         {
             try
             {
-                var user = db.T_Users.Find(t_Users.ID);
+                var user = db.Users.Find(t_Users.ID);
 
                 user.CreateDate = DateTime.Now;
 
@@ -42,12 +42,15 @@ namespace TC_HengJiuGame.Controllers
                 user.Address = t_Users.Address;
                 user.Email = t_Users.Email;
                 user.Tel = t_Users.Tel;
+                user.JobId = t_Users.JobId;
+                user.OrgID = t_Users.OrgID;
+
 
                 db.Entry(user).State = System.Data.Entity.EntityState.Modified;
 
                 if (db.SaveChanges() > 0)
                 {
-                    Session["T_Users"] = user;
+                    Session["Users"] = user;
                     returnJsonData.code = 0;
                     returnJsonData.msg = "修改成功";
 
@@ -70,11 +73,11 @@ namespace TC_HengJiuGame.Controllers
         //退出
         public ActionResult Exit()
         {
-            var sessionInfo = System.Web.HttpContext.Current.Session["T_Users"];
+            var sessionInfo = System.Web.HttpContext.Current.Session["Users"];
 
             if (sessionInfo != null)
             {
-                Session.Remove("T_Users");
+                Session.Remove("Users");
                 returnJsonData.code = 0;
                 returnJsonData.msg = "退出成功"; // 修正提示信息
             }
@@ -95,11 +98,11 @@ namespace TC_HengJiuGame.Controllers
             return View();
         }
 
-        public ActionResult PassWord(T_Users t_Users,string oldPassWord, string newPassword)
+        public ActionResult PassWord(Users t_Users,string oldPassWord, string newPassword)
         {
            
-                var user = db.T_Users.Find(t_Users.ID);
-                if (oldPassWord == user.PassWord)
+                var user = db.Users.Find(t_Users.ID);
+                if (oldPassWord == user.Password)
                 {
                     if (oldPassWord == newPassword)
                     {
@@ -108,22 +111,13 @@ namespace TC_HengJiuGame.Controllers
                     }
                     else
                     {
-                        user.PassWord = newPassword
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        ;
+                        user.Password = newPassword;
 
                         db.Entry(user).State = System.Data.Entity.EntityState.Modified;
 
                         if (db.SaveChanges() > 0)
                         {
-                            Session["T_Users"] = user;
+                            Session["Users"] = user;
                             returnJsonData.code = 0;
                             returnJsonData.msg = "修改成功";
 

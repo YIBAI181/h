@@ -7,6 +7,11 @@
       <Diagram DiagramId="8286ecc2e9e249ce92f86ed4a7c1631f" Name="Diagram1">
         <EntityTypeShape EntityType="TC_HengJiuGame_DBModel.T_Users" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="TC_HengJiuGame_DBModel.T_Menus" Width="1.5" PointX="3.375" PointY="0.75" />
+        <EntityTypeShape EntityType="TC_HengJiuGame_DBModel.Job" Width="1.5" PointX="3.375" PointY="3.75" />
+        <EntityTypeShape EntityType="TC_HengJiuGame_DBModel.T_Organizational_structure" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="TC_HengJiuGame_DBModel.Role" Width="1.5" PointX="0.75" PointY="5.75" />
+        <EntityTypeShape EntityType="TC_HengJiuGame_DBModel.RoleResourceModule" Width="1.5" PointX="5.75" PointY="3.75" />
+        <EntityTypeShape EntityType="TC_HengJiuGame_DBModel.T_System_resource_Module" Width="1.5" PointX="2.75" PointY="6.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
